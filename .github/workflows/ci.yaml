@@ -1,0 +1,13 @@
+name: CI
+on:
+  push:
+jobs:
+  job1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: copy
+        uses: actions/checkout@v4
+      - name: build
+        run: docker build -t app:v1 .
+      - name: container_creation
+        run: docker run -d --name app_con app:v1
